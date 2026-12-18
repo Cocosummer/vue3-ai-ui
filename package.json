@@ -1,0 +1,142 @@
+{
+  "//": "【备注说明】package.json 是严格 JSON 格式，不支持 // 与 /* */ 注释。因此本文件内所有以 \"//\" 开头的键都是「伪注释键」，仅用于说明紧随其后的配置项，npm / pnpm / yarn 等工具会完全忽略它们，不影响安装、构建与发布。",
+  "//name": "包名。同时也是发布到 npm 后的安装名（npm i vue3-ai-ui），并决定 node_modules 下的目录名和代码中 import 时的包标识符。",
+  "name": "vue3-ai-ui",
+  "//version": "包版本号，遵循 semver（主版本.次版本.修订号）。每次发布到 npm 前必须递增，且不能与已发布过的版本重复。",
+  "version": "1.0.0",
+  "//type": "模块系统类型。\"module\" 表示本包内的 .js 文件按 ESM（import / export）语法解析，避免打包产物被误当作 CommonJS 处理。",
+  "type": "module",
+  "//description": "包的一句话简介，会展示在 npm 搜索结果与 npmjs.com 包详情页，便于外部用户和团队内部识别该包的用途。",
+  "description": "Vue3 AI UI Component Library",
+  "//main": "CJS（CommonJS）入口文件。供 require() 场景使用；当使用方工具不支持 exports 字段时，也会回退读取此字段。",
+  "main": "./dist/index.cjs",
+  "//module": "ESM 入口文件。Webpack / Vite / Rollup 等现代打包器优先读取此字段，从而支持 tree-shaking（摇树优化，剔除未被使用的代码）。",
+  "module": "./dist/index.mjs",
+  "//types": "TypeScript 类型声明入口。指向整体类型文件，使使用方 import 本包时自动获得类型提示与类型检查能力。",
+  "types": "./dist/types/index.d.ts",
+  "//style": "样式入口文件。部分脚手架 / 构建工具会读取此字段，自动注入组件库的全局样式 dist/style.css。",
+  "style": "./dist/style.css",
+  "//exports": "子路径导出映射（subpath exports），精确声明使用方能 import 哪些路径、以及每种模块系统对应的具体文件。要点：①\".\"为本包默认入口，\"./button\" 等为组件级入口，配合按需引入可显著减小打包体积；②每个入口内 types=类型声明、import=ESM 产物、require=CJS 产物，保证 TypeScript 优先命中类型；③\"./global\"只提供类型无运行时，用于扩展 Vue 全局组件类型；④样式等静态资源以字符串形式直接导出文件路径；⑤显式导出 package.json，方便工具读取包元信息。注意：一旦声明 exports，未列出的内部路径将无法被外部 import（起到封装、防止深层路径依赖的作用）。",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./button": {
+      "types": "./dist/types/button/index.d.ts",
+      "import": "./dist/button/index.mjs",
+      "require": "./dist/button/index.cjs"
+    },
+    "./tree": {
+      "types": "./dist/types/tree/index.d.ts",
+      "import": "./dist/tree/index.mjs",
+      "require": "./dist/tree/index.cjs"
+    },
+    "./datepicker": {
+      "types": "./dist/types/datepicker/index.d.ts",
+      "import": "./dist/datepicker/index.mjs",
+      "require": "./dist/datepicker/index.cjs"
+    },
+    "./pageheader": {
+      "types": "./dist/types/pageheader/index.d.ts",
+      "import": "./dist/pageheader/index.mjs",
+      "require": "./dist/pageheader/index.cjs"
+    },
+    "./aichat": {
+      "types": "./dist/types/aichat/index.d.ts",
+      "import": "./dist/aichat/index.mjs",
+      "require": "./dist/aichat/index.cjs"
+    },
+    "./virtuallist": {
+      "types": "./dist/types/virtuallist/index.d.ts",
+      "import": "./dist/virtuallist/index.mjs",
+      "require": "./dist/virtuallist/index.cjs"
+    },
+    "./skeleton": {
+      "types": "./dist/types/skeleton/index.d.ts",
+      "import": "./dist/skeleton/index.mjs",
+      "require": "./dist/skeleton/index.cjs"
+    },
+    "./typingbubble": {
+      "types": "./dist/types/typingbubble/index.d.ts",
+      "import": "./dist/typingbubble/index.mjs",
+      "require": "./dist/typingbubble/index.cjs"
+    },
+    "./thinkprocess": {
+      "types": "./dist/types/thinkprocess/index.d.ts",
+      "import": "./dist/thinkprocess/index.mjs",
+      "require": "./dist/thinkprocess/index.cjs"
+    },
+    "./attachments": {
+      "types": "./dist/types/attachments/index.d.ts",
+      "import": "./dist/attachments/index.mjs",
+      "require": "./dist/attachments/index.cjs"
+    },
+    "./suggestion": {
+      "types": "./dist/types/suggestion/index.d.ts",
+      "import": "./dist/suggestion/index.mjs",
+      "require": "./dist/suggestion/index.cjs"
+    },
+    "./filecard": {
+      "types": "./dist/types/filecard/index.d.ts",
+      "import": "./dist/filecard/index.mjs",
+      "require": "./dist/filecard/index.cjs"
+    },
+    "./codehighlighter": {
+      "types": "./dist/types/codehighlighter/index.d.ts",
+      "import": "./dist/codehighlighter/index.mjs",
+      "require": "./dist/codehighlighter/index.cjs"
+    },
+    "./image": {
+      "types": "./dist/types/Image/index.d.ts",
+      "import": "./dist/Image/index.mjs",
+      "require": "./dist/Image/index.cjs"
+    },
+    "./global": {
+      "types": "./dist/types/global.d.ts"
+    },
+    "./style.css": "./dist/style.css",
+    "./dist/style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "//files": "发布白名单。执行 npm publish 时只有这里列出的目录 / 文件会被打包上传，因此限定为 dist 构建产物，既能减小包体积，也能避免源码、测试文件外泄。package.json、README、LICENSE 始终会被自动包含。",
+  "files": [
+    "dist"
+  ],
+  "//sideEffects": "标记「有副作用」的文件。这里声明 **/*.css 有副作用，防止打包器在 tree-shaking 时误删样式文件；其余 JS 模块被视为无副作用，可被安全摇树剔除。",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "//scripts": "可执行脚本集合，通过 npm run <脚本名> 调用。逐项说明——build：完整构建，先出 JS 产物再出类型声明；build:js：用 Vite 打包出 ESM / CJS 及样式等运行时代码；build:types：用 vue-tsc 仅生成 .d.ts 类型声明到 dist/types；typecheck：对源码做 TypeScript 类型检查但不产出文件（CI 常用）；typecheck:test：对测试代码做类型检查；test：启动 Vitest 图形化测试界面（本地开发调试用）；test:run：以命令行方式一次性跑完所有测试（CI 用）；verify:on-demand：运行 scripts/verify-on-demand.mjs，校验组件按需引入是否真的生效。",
+  "scripts": {
+    "build": "npm run build:js && npm run build:types",
+    "build:js": "vite build",
+    "build:types": "vue-tsc -p tsconfig.json --emitDeclarationOnly",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "typecheck:test": "vue-tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest --ui",
+    "test:run": "vitest run",
+    "verify:on-demand": "node scripts/verify-on-demand.mjs"
+  },
+  "//peerDependencies": "对等依赖：由使用方项目自行安装、本包不打入产物的依赖。这里要求 vue ^3.5.0（3.5.0 及以上、且仍在 3.x 内），既明确最低支持的 Vue 版本，也避免同一项目中出现多份 Vue 实例导致响应式 / 组件注册异常。",
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "//devDependencies": "开发依赖：仅本地开发、构建、测试使用，不会随本包发布给使用者。逐项说明——@testing-library/jest-dom：补充 DOM 相关断言（如 toBeInTheDocument）；@testing-library/vue：以贴近用户行为的方式测试 Vue 组件；@vitejs/plugin-vue：让 Vite 能编译 .vue 单文件组件；@vitest/coverage-v8：基于 V8 的测试覆盖率统计；@vitest/ui：Vitest 的图形化测试界面；@vue/test-utils：Vue 官方组件单元测试工具；jsdom：在 Node 中模拟浏览器 DOM 环境；typescript：TypeScript 编译器；vite：构建工具与开发服务器；vitest：测试框架（与 Vite 同源、共享配置）；vue：开发 / 测试时实际使用的 Vue 本体；vue-tsc：支持 .vue 文件的类型检查与声明文件生成。",
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/vue": "^8.1.0",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^5.0.4",
+    "@vitest/coverage-v8": "^3.2.7",
+    "@vitest/ui": "^3.2.7",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^26.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^5.2.0",
+    "vitest": "^3.2.7",
+    "vue": "^3.5.44",
+    "vue-tsc": "^3.3.13"
+  }
+}
