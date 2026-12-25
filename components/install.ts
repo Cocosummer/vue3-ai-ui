@@ -1,6 +1,7 @@
 import type { App } from 'vue'
 
 import VaiButton from './button'
+import VaiConfigProvider from './config-provider'
 import VaiTree from './tree'
 import VaiDatePicker from './datepicker'
 import VaiPageHeader from './pageheader'
@@ -24,6 +25,7 @@ import VaiImage from './Image'
  */
 export const components = [
   VaiButton,
+  VaiConfigProvider,
   VaiTree,
   VaiDatePicker,
   VaiPageHeader,

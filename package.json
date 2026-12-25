@@ -28,6 +28,11 @@
       "import": "./dist/button/index.mjs",
       "require": "./dist/button/index.cjs"
     },
+    "./config-provider": {
+      "types": "./dist/types/config-provider/index.d.ts",
+      "import": "./dist/config-provider/index.mjs",
+      "require": "./dist/config-provider/index.cjs"
+    },
     "./tree": {
       "types": "./dist/types/tree/index.d.ts",
       "import": "./dist/tree/index.mjs",

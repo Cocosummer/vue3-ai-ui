@@ -18,6 +18,7 @@
 import './global'
 
 export { VaiButton } from './button'
+export { VaiConfigProvider, useConfigProvider } from './config-provider'
 export { VaiTree } from './tree'
 export { VaiDatePicker } from './datepicker'
 export { VaiPageHeader } from './pageheader'

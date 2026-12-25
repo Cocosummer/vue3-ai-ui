@@ -34,7 +34,7 @@ describe('VaiButton', () => {
     it.each(buttonTypes)('type=%s 时带上对应的语义色类名', (type) => {
       render(VaiButton, { props: { type } })
 
-      expect(screen.getByRole('button')).toHaveClass(`vai-btn-${type}1`)
+      expect(screen.getByRole('button')).toHaveClass(`vai-btn-${type}`)
     })
 
     it.each(buttonSizes)('size=%s 时带上对应的尺寸类名', (size) => {

@@ -27,6 +27,7 @@ const installedPackage = resolve(tempRoot, 'node_modules', 'vue3-ai-ui')
 /** 组件代码里稳定出现的标记，用来判断打包结果是否包含该组件 */
 const componentMarkers = {
   VaiButton: 'vai-btn',
+  VaiConfigProvider: 'vai-config-provider',
   VaiTree: 'vai-tree',
   VaiDatePicker: 'vai-datepicker',
   VaiPageHeader: 'vai-pageheader',

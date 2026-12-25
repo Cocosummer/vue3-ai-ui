@@ -118,6 +118,59 @@ export interface ButtonEmits {
 }
 
 /* ------------------------------------------------------------------ *
+ * ConfigProvider
+ * ------------------------------------------------------------------ */
+
+/** ConfigProvider 的作用域：local 只影响插槽子树，global 写入文档根节点 */
+export type VaiConfigProviderScope = 'local' | 'global'
+
+/** 一组 CSS 自定义属性，键为 `--vai-color-primary` 这类完整变量名 */
+export type VaiCssVars = Record<string, string>
+
+export interface ConfigProviderProps {
+  /**
+   * 主题相关的 CSS 变量覆盖项，键必须是以 `--` 开头的完整自定义属性名。
+   *
+   * 支持普通对象或响应式对象；当传入新对象（或深度修改响应式对象）时，
+   * 会整体替换 Provider 当前维护的变量集合。
+   */
+  cssVars?: VaiCssVars
+  /**
+   * 变量作用域，默认 local。
+   * - local：写入 Provider 根包装节点，只影响插槽内的节点；
+   * - global：写入 document.documentElement，影响整个文档（仅客户端生效，服务端渲染不会写入根节点）。
+   */
+  scope?: VaiConfigProviderScope
+}
+
+export interface ConfigProviderEmits {
+  /** 运行时修改变量后触发，便于使用 `v-model:css-vars` 进行受控绑定 */
+  'update:cssVars': [cssVars: VaiCssVars]
+  /** 运行时修改变量后触发，载荷是修改后的完整变量集合 */
+  'css-vars-change': [cssVars: VaiCssVars]
+}
+
+/**
+ * ConfigProvider 通过 provide/inject 提供的主题变量上下文。
+ *
+ * `cssVars` 是只读视图；所有修改都必须通过 setter 进行，以便同步 DOM 和事件。
+ */
+export interface ConfigProviderContext {
+  /** 当前 Provider 声明的变量覆盖项（不包含从父级继承或样式表中的值） */
+  readonly cssVars: Readonly<VaiCssVars>
+  /** 读取当前 Provider 声明的某个变量，未声明或变量名非法时返回 undefined */
+  getCssVar(name: string): string | undefined
+  /** 设置单个变量；变量名或值非法时忽略，不抛出异常 */
+  setCssVar(name: string, value: string): void
+  /** 批量设置变量，已有但未出现在本次参数中的变量保持不变 */
+  setCssVars(cssVars: VaiCssVars): void
+  /** 删除一个变量覆盖项，使其回退到父级作用域或样式表中的值 */
+  removeCssVar(name: string): void
+  /** 清空当前 Provider 维护的全部变量覆盖项 */
+  resetCssVars(): void
+}
+
+/* ------------------------------------------------------------------ *
  * Tree / TreeNode
  * ------------------------------------------------------------------ */
 
